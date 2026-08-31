@@ -1,15 +1,511 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Kraven Focused</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #f4f6f8;
+      color: #17202a;
+    }
+
+    header {
+      background: #111827;
+      color: white;
+      padding: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .header-content {
+      max-width: 900px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    .search {
+      width: 40%;
+      padding: 9px;
+      border: none;
+      border-radius: 20px;
+      outline: none;
+    }
+
+    main {
+      max-width: 900px;
+      margin: 20px auto;
+      padding: 0 12px 80px;
+    }
+
+    .welcome {
+      background: #111827;
+      color: white;
+      padding: 25px;
+      border-radius: 18px;
+      margin-bottom: 18px;
+    }
+
+    .welcome h1 {
+      margin-bottom: 8px;
+    }
+
+    .post-box,
+    .post {
+      background: white;
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(0,0,0,.08);
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 90px;
+      border: 1px solid #ddd;
+      border-radius: 12px;
+      padding: 12px;
+      resize: none;
+      margin-bottom: 10px;
+    }
+
+    button {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      cursor: pointer;
+      background: #111827;
+      color: white;
+      font-weight: bold;
+    }
+
+    .post-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .avatar {
+      width: 45px;
+      height: 45px;
+      background: #111827;
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+    }
+
+    .post-text {
+      margin: 12px 0;
+      line-height: 1.5;
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      border-top: 1px solid #eee;
+      padding-top: 12px;
+    }
+
+    .actions button {
+      background: #f1f3f5;
+      color: #17202a;
+    }
+
+    nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: white;
+      border-top: 1px solid #ddd;
+      display: flex;
+      justify-content: center;
+      z-index: 20;
+    }
+
+    nav button {
+      background: transparent;
+      color: #17202a;
+      border-radius: 0;
+      padding: 15px 22px;
+    }
+
+    nav button:hover {
+      background: #f1f3f5;
+    }
+
+    .section {
+      display: none;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    .profile {
+      text-align: center;
+      background: white;
+      padding: 30px;
+      border-radius: 18px;
+    }
+
+    .big-avatar {
+      width: 90px;
+      height: 90px;
+      margin: 0 auto 15px;
+      background: #111827;
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      font-weight: bold;
+    }
+
+    .chat {
+      background: white;
+      padding: 20px;
+      border-radius: 16px;
+    }
+
+    .message {
+      background: #eef2ff;
+      padding: 12px;
+      border-radius: 12px;
+      margin: 10px 0;
+    }
+
+    @media (max-width: 600px) {
+      .search {
+        width: 35%;
+      }
+
+      nav button {
+        padding: 14px 10px;
+        font-size: 12px;
+      }
+    }
+  </style>
 </head>
+
 <body>
 
-  <h1>Kraven Focused</h1>
-  <p>Connect. Share. Stay Focused.</p>
+<header>
+  <div class="header-content">
+    <div class="logo">Kraven Focused</div>
+    <input class="search" type="search" placeholder="Search...">
+  </div>
+</header>
 
-  <button>Login</button>
-  <button>Create Account</button>
+<main>
+
+  <!-- HOME -->
+  <section id="home" class="section active">
+
+    <div class="welcome">
+      <h1>Welcome to Kraven Focused 👋</h1>
+      <p>Connect. Share. Stay Focused.</p>
+    </div>
+
+    <div class="post-box">
+      <h3>Create a Post</h3>
+      <br>
+      <textarea id="postInput" placeholder="What's on your mind?"></textarea>
+      <button onclick="createPost()">Post</button>
+    </div>
+
+    <div id="posts">
+
+      <div class="post">
+        <div class="post-header">
+          <div class="avatar">K</div>
+          <div>
+            <strong>Kraven Focused</strong>
+            <small> · Just now</small>
+          </div>
+        </div>
+
+        <div class="post-text">
+          Welcome to our new social network! 🚀
+          This is just the beginning of Kraven Focused.
+        </div>
+
+        <div class="actions">
+          <button onclick="likePost(this)">❤️ Like <span>0</span></button>
+          <button onclick="alert('Comments coming soon!')">💬 Comment</button>
+          <button onclick="alert('Post shared!')">↗️ Share</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- PROFILE -->
+  <section id="profile" class="section">
+
+    <div class="profile">
+      <div class="big-avatar">K</div>
+
+      <h2>Kraven</h2>
+      <p>@kravenfocused</p>
+
+      <br>
+
+      <p>Building the future with Kraven Focused 🚀</p>
+
+      <br>
+
+      <button onclick="alert('Edit profile coming soon!')">
+        Edit Profile
+      </button>
+    </div>
+
+  </section>
+
+
+  <!-- CREATE POST -->
+  <section id="create" class="section">
+
+    <div class="post-box">
+      <h2>Create Post</h2>
+      <br>
+
+      <textarea id="postInput2"
+        placeholder="Share something with the Kraven community..."></textarea>
+
+      <button onclick="createPostFromPage()">Publish Post</button>
+    </div>
+
+  </section>
+
+
+  <!-- CHAT -->
+  <section id="chat" class="section">
+
+    <div class="chat">
+      <h2>💬 Messages</h2>
+
+      <div class="message">
+        <strong>Kraven</strong>
+        <p>Welcome to Kraven Focused 👋</p>
+      </div>
+
+      <input
+        id="messageInput"
+        type="text"
+        placeholder="Write a message..."
+        style="width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;"
+      >
+
+      <br><br>
+
+      <button onclick="sendMessage()">Send</button>
+
+      <div id="messages"></div>
+    </div>
+
+  </section>
+
+
+  <!-- NOTIFICATIONS -->
+  <section id="notifications" class="section">
+
+    <div class="post-box">
+      <h2>🔔 Notifications</h2>
+      <br>
+      <p>🎉 Welcome to Kraven Focused!</p>
+      <br>
+      <p>❤️ Your social network is getting started.</p>
+    </div>
+
+  </section>
+
+</main>
+
+
+<!-- BOTTOM NAVIGATION -->
+<nav>
+
+  <button onclick="showSection('home')">
+    🏠 Home
+  </button>
+
+  <button onclick="showSection('create')">
+    ➕ Post
+  </button>
+
+  <button onclick="showSection('chat')">
+    💬 Chat
+  </button>
+
+  <button onclick="showSection('notifications')">
+    🔔 Alerts
+  </button>
+
+  <button onclick="showSection('profile')">
+    👤 Profile
+  </button>
+
+</nav>
+
+
+<script>
+
+  function showSection(sectionId) {
+
+    document.querySelectorAll('.section')
+      .forEach(section => {
+        section.classList.remove('active');
+      });
+
+    document.getElementById(sectionId)
+      .classList.add('active');
+
+    window.scrollTo(0, 0);
+  }
+
+
+  function createPost() {
+
+    const input = document.getElementById('postInput');
+    const text = input.value.trim();
+
+    if (text === '') {
+      alert('Please write something first.');
+      return;
+    }
+
+    addPost(text);
+
+    input.value = '';
+
+    showSection('home');
+  }
+
+
+  function createPostFromPage() {
+
+    const input = document.getElementById('postInput2');
+    const text = input.value.trim();
+
+    if (text === '') {
+      alert('Please write something first.');
+      return;
+    }
+
+    addPost(text);
+
+    input.value = '';
+
+    showSection('home');
+  }
+
+
+  function addPost(text) {
+
+    const posts = document.getElementById('posts');
+
+    const post = document.createElement('div');
+
+    post.className = 'post';
+
+    post.innerHTML = `
+      <div class="post-header">
+        <div class="avatar">K</div>
+
+        <div>
+          <strong>Kraven</strong>
+          <small> · Just now</small>
+        </div>
+      </div>
+
+      <div class="post-text">
+        ${escapeHTML(text)}
+      </div>
+
+      <div class="actions">
+        <button onclick="likePost(this)">
+          ❤️ Like <span>0</span>
+        </button>
+
+        <button onclick="alert('Comments coming soon!')">
+          💬 Comment
+        </button>
+
+        <button onclick="alert('Post shared!')">
+          ↗️ Share
+        </button>
+      </div>
+    `;
+
+    posts.prepend(post);
+  }
+
+
+  function likePost(button) {
+
+    const number = button.querySelector('span');
+
+    let likes = Number(number.textContent);
+
+    likes++;
+
+    number.textContent = likes;
+  }
+
+
+  function sendMessage() {
+
+    const input = document.getElementById('messageInput');
+
+    const text = input.value.trim();
+
+    if (text === '') return;
+
+    const message = document.createElement('div');
+
+    message.className = 'message';
+
+    message.innerHTML = `<strong>You</strong><p>${escapeHTML(text)}</p>`;
+
+    document.getElementById('messages').appendChild(message);
+
+    input.value = '';
+  }
+
+
+  function escapeHTML(text) {
+
+    const div = document.createElement('div');
+
+    div.textContent = text;
+
+    return div.innerHTML;
+  }
+
+</script>
 
 </body>
 </html>
