@@ -1,0 +1,10 @@
+{
+  "name": "Kraven Focused",
+  "short_name": "Kraven",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#111827",
+  "description": "Connect. Share. Stay Focused.",
+  "icons": []
+}
